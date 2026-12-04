@@ -548,7 +548,7 @@ function replaceFirstLetter(n,t,i){for(var r,f=n.split("\n"),e="",u=0;u<f.length
       // Whole-word fixes for very common words whose inherent-vowel
       // spelling a letter-by-letter parser cannot decide (the real Avro
       // Keyboard resolves these with its autocorrect dictionary too).
-      var AVRO_WORD_FIX = {"sonar":"সোনার", "shakti":"শক্তি", "jonno":"জন্য", "jOnno":"জন্য", "byabohar":"ব্যবহার", "byabostha":"ব্যবস্থা"};
+      var AVRO_WORD_FIX = {"sonar":"সোনার", "khulna":"খুলনা", "shakti":"শক্তি", "jonno":"জন্য", "jOnno":"জন্য", "byabohar":"ব্যবহার", "byabostha":"ব্যবস্থা"};
 
       function avroToUnicode(str){
         // The word-fix table applies per word, so fixed words also
@@ -690,7 +690,11 @@ function replaceFirstLetter(n,t,i){for(var r,f=n.split("\n"),e="",u=0;u<f.length
             avroRender();
             return;
           }
-          // space / punctuation / enter commits the word
+          // space / punctuation / enter commits the word: re-render the
+          // finished word one last time first, so the committed text always
+          // reflects the complete word (whole-word fixes included), even if
+          // an intermediate keystroke render was ever skipped.
+          if (avroActive() && avroRaw) avroRender();
           resetAvro();
           return;
         }
